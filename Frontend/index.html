@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Book Management System</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Toast Notification system -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="icon">📚</span>
+                <h1>Library Book Management</h1>
+            </div>
+            <p class="subtitle">Digital catalog management for small libraries and institutions</p>
+        </header>
+
+        <main class="app-main">
+            <!-- Form Section -->
+            <section class="form-section">
+                <div class="card glassmorphism">
+                    <div class="card-header">
+                        <h2 id="form-title">Add a New Book</h2>
+                        <span id="edit-indicator" class="badge hidden">Edit Mode</span>
+                    </div>
+                    
+                    <form id="book-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="book_id">Book ID</label>
+                                <input type="number" id="book_id" placeholder="e.g. 101" required min="1">
+                                <small class="input-tip">Must be a unique positive number</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="title">Title</label>
+                                <input type="text" id="title" placeholder="e.g. Python Programming" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="author">Author</label>
+                                <input type="text" id="author" placeholder="e.g. Guido Rossum" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <input type="text" id="category" placeholder="e.g. Programming" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="price">Price (₹)</label>
+                                <input type="number" id="price" placeholder="e.g. 799" required min="0" step="0.01">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="quantity">Quantity</label>
+                                <input type="number" id="quantity" placeholder="e.g. 25" required min="0">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="publisher">Publisher</label>
+                                <input type="text" id="publisher" placeholder="e.g. Tech Books" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="submit-btn" class="btn btn-primary">Add Book</button>
+                            <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Book List Section -->
+            <section class="list-section">
+                <div class="card table-card">
+                    <div class="card-header list-header">
+                        <h2>Book List</h2>
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="Search by title, author, or category...">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="books-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Publisher</th>
+                                    <th class="actions-col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="books-list">
+                                <!-- Dynamic items injected here -->
+                                <tr id="loading-row">
+                                    <td colspan="8" class="text-center">
+                                        <div class="spinner"></div>
+                                        <span>Loading books...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="empty-state" class="empty-state hidden">
+                        <span class="empty-icon">📭</span>
+                        <h3>No books found</h3>
+                        <p>Try adding a new book record or adjusting your search query.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2026 Library Book Management. Built with Django and MongoDB.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
